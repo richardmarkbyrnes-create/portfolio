@@ -10,21 +10,22 @@
   <meta http-equiv="Expires" content="0">
   <link rel="icon" href="images/J7o9WgcL34YfyKl3OxSfCbg.png">
   <script src="js/theme-init.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=235">
+  <link rel="stylesheet" href="css/styles.css?v=302">
 </head>
 <body data-page="home">
   <nav class="nav" id="site-nav" aria-label="Site navigation"></nav>
-  <script src="js/nav.js?v=52"></script>
+  <script src="js/nav.js?v=55"></script>
 
   <main class="page">
     <div class="home-main">
-      <section class="home-hero">
+      <section class="home-hero ascii-bg-section" data-ascii-title=".hero-title">
+        <canvas class="ascii-canvas" aria-hidden="true"></canvas>
         <div class="home-content-shell">
           <div class="hero-title-wrap">
             <h1 class="hero-title">
             <span class="hero-title-line animate-in">Richard <span class="hero-title-muted">is a </span>designer</span>
             <span class="hero-title-line animate-in animate-in-delay-1">storyteller <span class="hero-amp">&amp;</span> tea <span class="hero-icon-wrap" aria-hidden="true"><svg class="hero-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z"></path></svg></span> lover,</span>
-            <span class="hero-title-line animate-in animate-in-delay-2"><span class="hero-title-muted">currently at </span><a class="hero-title-link" href="https://www.miro.com" target="_blank" rel="noopener noreferrer">miro</a><span class="hero-title-muted"> in</span></span>
+            <span class="hero-title-line animate-in animate-in-delay-2"><span class="hero-title-muted">currently at </span><a class="hero-title-link hero-title-scramble hero-title-miro-scramble" href="https://www.miro.com" target="_blank" rel="noopener noreferrer">miro</a><span class="hero-title-muted"> in</span></span>
             <span class="hero-title-line animate-in animate-in-delay-3"><span class="hero-title-muted">sunny </span><span class="hero-icon-wrap" aria-hidden="true"><svg class="hero-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,224H182.94l-6.3-44.12,3.24,1.91a16,16,0,0,0,21.91-5.67l12-20.34a16,16,0,0,0-5.67-21.91l-35-20.61,40.69-69.13a16,16,0,0,0-5.67-21.91l-20.34-12a16,16,0,0,0-21.91,5.67l-20.61,35L76.12,10.22a16,16,0,0,0-21.91,5.67l-12,20.33a16,16,0,0,0,5.67,21.92l35,20.61L42.21,147.88a16,16,0,0,0,5.67,21.91l20.34,12a15.57,15.57,0,0,0,10.58,2L73.06,224H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16Zm-24-76.34L188,168l-69.13-40.69,12-20.35ZM179.66,24,200,36l-40.69,69.14L139,93.17ZM56,44.35,68,24,137.14,64.7l-12,20.35ZM76.34,168,56,156,96.69,86.86l20.36,12Zm12.88,56L98,162.8l12.77-21.7L159,169.5l7.79,54.5Z"></path></svg></span> amsterdam.</span>
           </h1>
         </div>
@@ -33,43 +34,39 @@
 
       <section class="work-column work-column--experience work-column--interactive animate-in animate-in-delay-4" aria-label="Selected work">
         <div class="work-column-inner">
-          <div class="work-column-rule work-column-rule--dotted" aria-hidden="true">
-            <span class="work-column-rule-dot" aria-hidden="true"></span>
-            <span class="work-column-rule-line" aria-hidden="true"></span>
-            <span class="work-column-rule-dot" aria-hidden="true"></span>
-          </div>
+          <hr class="work-column-rule" aria-hidden="true">
           <div class="work-group">
             <div class="work-row">
               <span class="work-col work-col--company">Miro</span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="invite-flows" role="button" tabindex="0">
                 <span class="work-col work-col--project">Invite Flows</span>
                 <span class="work-col work-col--year">2026</span>
               </div>
             </div>
             <div class="work-row">
               <span class="work-col work-col--company" aria-hidden="true"></span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="onboarding" role="button" tabindex="0">
                 <span class="work-col work-col--project">Onboarding</span>
                 <span class="work-col work-col--year">2026</span>
               </div>
             </div>
             <div class="work-row">
               <span class="work-col work-col--company" aria-hidden="true"></span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="custom-stickers" role="button" tabindex="0">
                 <span class="work-col work-col--project">Custom Stickers</span>
                 <span class="work-col work-col--year">2026</span>
               </div>
             </div>
             <div class="work-row">
               <span class="work-col work-col--company" aria-hidden="true"></span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="ask-ai" role="button" tabindex="0">
                 <span class="work-col work-col--project">Ask AI</span>
                 <span class="work-col work-col--year">2025</span>
               </div>
             </div>
             <div class="work-row">
               <span class="work-col work-col--company" aria-hidden="true"></span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="customer-insights" role="button" tabindex="0">
                 <span class="work-col work-col--project">Customer Insights</span>
                 <span class="work-col work-col--year">2024</span>
               </div>
@@ -79,14 +76,14 @@
           <div class="work-group">
             <div class="work-row">
               <span class="work-col work-col--company">Cashbook</span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="navigation" role="button" tabindex="0">
                 <span class="work-col work-col--project">Navigation</span>
                 <span class="work-col work-col--year">2024</span>
               </div>
             </div>
             <div class="work-row">
               <span class="work-col work-col--company" aria-hidden="true"></span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="visualisations" role="button" tabindex="0">
                 <span class="work-col work-col--project">Visualisations</span>
                 <span class="work-col work-col--year">2024</span>
               </div>
@@ -96,14 +93,14 @@
           <div class="work-group">
             <div class="work-row">
               <span class="work-col work-col--company">SAP</span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="developer-tools" role="button" tabindex="0">
                 <span class="work-col work-col--project">Developer Tools</span>
                 <span class="work-col work-col--year">2023</span>
               </div>
             </div>
             <div class="work-row">
               <span class="work-col work-col--company" aria-hidden="true"></span>
-              <div class="work-row-main">
+              <div class="work-row-main" data-project="design-systems" role="button" tabindex="0">
                 <span class="work-col work-col--project">Design Systems</span>
                 <span class="work-col work-col--year">2022</span>
               </div>
@@ -112,13 +109,9 @@
         </div>
       </section>
 
-      <section class="work-column work-column--interactive animate-in animate-in-delay-5" aria-label="Fun">
+      <section class="work-column work-column--interactive work-column--fun animate-in animate-in-delay-5" aria-label="Fun">
         <div class="work-column-inner">
-          <div class="work-column-rule work-column-rule--dotted" aria-hidden="true">
-            <span class="work-column-rule-dot" aria-hidden="true"></span>
-            <span class="work-column-rule-line" aria-hidden="true"></span>
-            <span class="work-column-rule-dot" aria-hidden="true"></span>
-          </div>
+          <hr class="work-column-rule" aria-hidden="true">
           <div class="work-group">
             <div class="work-row">
               <span class="work-col work-col--company">Fun</span>
@@ -148,10 +141,132 @@
               </div>
             </div>
           </div>
+          <hr class="work-column-rule work-column-rule--trailing" aria-hidden="true">
         </div>
       </section>
+
+      <section class="about-intro home-about-intro animate-on-scroll-root" id="about-intro" aria-label="About Richard">
+        <div class="about-intro-content">
+          <div class="about-line-art" aria-hidden="true">
+            <div class="about-line-art-group">
+              <div class="about-line-art-dog about-line-art-dog--setter" role="img" aria-label="Line art Irish setter dog"></div>
+              <div class="about-line-art-image animate-in" role="img" aria-label="Line art portrait of Richard"></div>
+              <div class="about-line-art-dog about-line-art-dog--berner" role="img" aria-label="Line art Bernese mountain dog"></div>
+            </div>
+          </div>
+
+          <div class="hero-title-wrap about-hero-title-wrap">
+            <h2 class="hero-title about-hero-title">
+              <span class="hero-title-line animate-in">He's <span class="hero-title-mark">Irish</span> <span class="hero-amp">&amp;</span> <span class="hero-title-mark">Dutch</span></span>
+              <span class="hero-title-line animate-in animate-in-delay-1"><span class="hero-title-muted">with a love for </span>cooking,</span>
+              <span class="hero-title-line animate-in animate-in-delay-2">football <span class="hero-title-muted">and</span> animals.</span>
+            </h2>
+            <ul class="about-interest-icons animate-in animate-in-delay-3" aria-label="Interests">
+              <li class="about-interest-icon about-interest-icon--green">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M211.66,165.54C225.16,159.7,232,144.37,232,120s-6.84-39.7-20.34-45.55c-11.65-5-27.24-2.23-46.46,8.35,10.58-19.22,13.39-34.81,8.35-46.46C167.7,22.84,152.37,16,128,16S88.3,22.84,82.45,36.34c-5,11.65-2.23,27.24,8.35,46.45C71.58,72.22,56,69.4,44.34,74.45,30.84,80.3,24,95.63,24,120s6.84,39.7,20.34,45.54A31,31,0,0,0,56.8,168c9.6,0,21-3.62,34-10.79C80.22,176.41,77.41,192,82.45,203.65,88.3,217.15,103.63,224,128,224s39.7-6.85,45.55-20.35a32.24,32.24,0,0,0,2.34-15c10.45,16.23,19.64,34.48,24.35,53.33A8,8,0,0,0,208,248a8.13,8.13,0,0,0,1.95-.24,8,8,0,0,0,5.82-9.7c-6.94-27.76-22.27-53.8-37.86-74.79Q189.68,168,199.2,168A31,31,0,0,0,211.66,165.54Zm-6.37-76.4C214.14,93,216,108,216,120s-1.86,27-10.7,30.86c-8.36,3.63-23.52-1.31-42.68-13.91a243.4,243.4,0,0,1-22.54-17C158.49,104.37,190.4,82.68,205.29,89.14ZM97.14,42.7C101,33.86,116,32,128,32s27,1.86,30.86,10.7c3.63,8.36-1.31,23.52-13.91,42.68a243.4,243.4,0,0,1-17,22.54C112.37,89.51,90.69,57.59,97.14,42.7ZM50.71,150.86C41.86,147,40,132,40,120s1.86-27,10.7-30.86A15.64,15.64,0,0,1,57,88c8.75,0,21.34,5.17,36.4,15.07a243.4,243.4,0,0,1,22.54,17C97.51,135.62,65.59,157.32,50.71,150.86Zm108.15,46.43C155,206.14,140,208,128,208s-27-1.86-30.86-10.7c-3.63-8.36,1.31-23.52,13.91-42.68a243.4,243.4,0,0,1,17-22.54C143.63,150.49,165.31,182.41,158.86,197.29Z"></path></svg>
+              </li>
+              <li class="about-interest-icon about-interest-icon--orange">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,48a87.48,87.48,0,0,0-35.36,7.43c-15.1-25.37-39.92-38-41.06-38.59a8,8,0,0,0-7.16,0c-1.14.58-26,13.22-41.06,38.59A87.48,87.48,0,0,0,48,48a8,8,0,0,0-8,8V96a88.11,88.11,0,0,0,80,87.63v35.43L83.58,200.84a8,8,0,1,0-7.16,14.32l48,24a8,8,0,0,0,7.16,0l48-24a8,8,0,0,0-7.16-14.32L136,219.06V183.63A88.11,88.11,0,0,0,216,96V56A8,8,0,0,0,208,48ZM120,167.56A72.1,72.1,0,0,1,56,96V64.44A72.1,72.1,0,0,1,120,136Zm8-68.2A88.4,88.4,0,0,0,97.36,63.19c9.57-15.79,24-25.9,30.64-30,6.65,4.08,21.08,14.19,30.64,30A88.46,88.46,0,0,0,128,99.36ZM200,96a72.1,72.1,0,0,1-64,71.56V136a72.1,72.1,0,0,1,64-71.56Z"></path></svg>
+              </li>
+              <li class="about-interest-icon about-interest-icon--yellow">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,112a56.06,56.06,0,0,0-56-56c-1.77,0-3.54.1-5.29.26a56,56,0,0,0-101.42,0C75.54,56.1,73.77,56,72,56A56,56,0,0,0,48,162.59V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V162.59A56.09,56.09,0,0,0,240,112Zm-48,96H64V167.42a55.49,55.49,0,0,0,8,.58H184a55.49,55.49,0,0,0,8-.58Zm-8-56H170.25l5.51-22.06a8,8,0,0,0-15.52-3.88L153.75,152H136V128a8,8,0,0,0-16,0v24H102.25l-6.49-25.94a8,8,0,1,0-15.52,3.88L85.75,152H72a40,40,0,0,1,0-80l.58,0A55.21,55.21,0,0,0,72,80a8,8,0,0,0,16,0,40,40,0,0,1,80,0,8,8,0,0,0,16,0,55.21,55.21,0,0,0-.58-8l.58,0a40,40,0,0,1,0,80Z"></path></svg>
+              </li>
+              <li class="about-interest-icon about-interest-icon--blue">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm76.52,147.42H170.9l-9.26-12.76,12.63-36.78,15-4.89,26.24,20.13A87.38,87.38,0,0,1,204.52,171.42Zm-164-34.3L66.71,117l15,4.89,12.63,36.78L85.1,171.42H51.48A87.38,87.38,0,0,1,40.47,137.12Zm10-50.64,5.51,18.6L40.71,116.77A87.33,87.33,0,0,1,50.43,86.48ZM109,152,97.54,118.65,128,97.71l30.46,20.94L147,152Zm91.07-46.92,5.51-18.6a87.33,87.33,0,0,1,9.72,30.29Zm-6.2-35.38-9.51,32.08-15.07,4.89L136,83.79V68.21l29.09-20A88.58,88.58,0,0,1,193.86,69.7ZM146.07,41.87,128,54.29,109.93,41.87a88.24,88.24,0,0,1,36.14,0ZM90.91,48.21l29.09,20V83.79L86.72,106.67l-15.07-4.89L62.14,69.7A88.58,88.58,0,0,1,90.91,48.21ZM63.15,187.42H83.52l7.17,20.27A88.4,88.4,0,0,1,63.15,187.42ZM110,214.13,98.12,180.71,107.35,168h41.3l9.23,12.71-11.83,33.42a88,88,0,0,1-36.1,0Zm55.36-6.44,7.17-20.27h20.37A88.4,88.4,0,0,1,165.31,207.69Z"></path></svg>
+              </li>
+              <li class="about-interest-icon about-interest-icon--red">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M212,80a28,28,0,1,0,28,28A28,28,0,0,0,212,80Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,120ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM44,120a12,12,0,1,1,12-12A12,12,0,0,1,44,120ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm0-40A12,12,0,1,1,80,60,12,12,0,0,1,92,48Zm72,40a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,48Zm23.12,100.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72ZM168,208a24,24,0,0,1-9.45-1.93,80.14,80.14,0,0,0-61.19,0,24,24,0,0,1-20.71-43.26,51.22,51.22,0,0,0,24.46-30.67,28,28,0,0,1,53.78,0,51.27,51.27,0,0,0,24.53,30.71A24,24,0,0,1,168,208Z"></path></svg>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-column work-column--about animate-on-scroll-root" aria-label="About">
+        <div class="work-column-inner">
+          <hr class="work-column-rule" aria-hidden="true">
+          <div class="work-group">
+            <div class="work-row work-row--about">
+              <span class="work-col work-col--company">About</span>
+              <div class="work-col work-col--about-copy">
+                <p class="work-col--about-text animate-in">Born and raised in Limerick, Ireland. Studied interaction design at the University of Limerick. I&rsquo;m driven by the challenge of building a more equitable future for technology through accessible and intuitive design. I work at Miro in Amsterdam, Netherlands and previously SAP and Cashbook in Dublin, Ireland.</p>
+                <p class="work-col--about-text animate-in">From a more personal side, I enjoy: playing football, art, travelling, cooking, spending time with animals and playing video games. Love to experience new places and cultures, currently based in Amsterdam but roots are from Ireland and have visited 18 countries so far.</p>
+              </div>
+            </div>
+          </div>
+          <hr class="work-column-rule work-column-rule--trailing" aria-hidden="true">
+        </div>
+      </section>
+
+      <div class="home-bottom-ascii ascii-bg-section ascii-bg-section--flip-y animate-on-scroll-root" data-ascii-title=".home-closing-title" aria-label="Closing note">
+        <canvas class="ascii-canvas" aria-hidden="true"></canvas>
+        <div class="home-bottom-ascii-content">
+          <div class="home-closing-inner">
+            <div class="hero-title-wrap home-closing-title-wrap">
+              <h2 class="hero-title home-closing-title">
+                <span class="hero-title-line animate-in">Thanks <button type="button" class="hero-icon-wrap home-closing-heart" aria-label="Send love" aria-pressed="false"><svg class="hero-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path class="home-closing-heart-path" d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"></path></svg></button> <span class="hero-title-muted">for visiting,</span></span>
+                <span class="hero-title-line animate-in animate-in-delay-1"><span class="hero-title-muted">feel free to</span> <span class="hero-title-mark hero-title-scramble home-closing-reach-out" aria-label="reach out">reach out</span>!</span>
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
-  <script src="js/main.js?v=47"></script>
+
+  <div class="dog-photo-popover" id="eddie-photo-popover" aria-hidden="true">
+    <figure class="dog-photo-polaroid">
+      <div class="dog-photo-polaroid-photo">
+        <img src="images/eddie-hover-photo.gif" alt="Eddie, an Irish setter, with a red chew toy" width="600" height="1067" decoding="async">
+      </div>
+      <figcaption class="dog-photo-polaroid-caption">Eddie</figcaption>
+    </figure>
+  </div>
+
+  <div class="dog-photo-popover" id="berner-photo-popover" aria-hidden="true">
+    <figure class="dog-photo-polaroid">
+      <div class="dog-photo-polaroid-photo">
+        <img src="images/berner-hover-photo.png" alt="Richard holding Jessie, a Bernese mountain dog puppy" width="960" height="1280" loading="lazy">
+      </div>
+      <figcaption class="dog-photo-polaroid-caption">Jessie</figcaption>
+    </figure>
+  </div>
+
+  <div class="work-overlay" id="work-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="work-overlay-backdrop" aria-hidden="true"></div>
+    <div class="work-overlay-shell">
+      <div class="work-slideshow-stage">
+        <button type="button" class="work-slideshow-side-btn work-overlay-prev" id="work-overlay-prev" aria-label="Previous project">
+          <svg class="work-slideshow-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="work-slideshow-viewport">
+          <div class="work-slideshow-track" id="work-slideshow-track"></div>
+        </div>
+        <button type="button" class="work-slideshow-side-btn work-overlay-next" id="work-overlay-next" aria-label="Next project">
+          <svg class="work-slideshow-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="work-slideshow-thumbs" id="work-slideshow-thumbs" role="tablist" aria-label="Project thumbnails"></div>
+      <p class="work-slideshow-pagination" id="work-overlay-counter" aria-live="polite">01 / 09</p>
+      <nav class="work-overlay-nav" aria-label="Project slideshow">
+        <div class="nav-inner work-overlay-nav-inner">
+          <button type="button" class="nav-link work-overlay-close" id="work-overlay-close">Home</button>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <button type="button" class="nav-icon-btn work-overlay-nav-prev" id="work-overlay-nav-prev" aria-label="Previous project">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path></svg>
+          </button>
+          <button type="button" class="nav-icon-btn work-overlay-nav-next" id="work-overlay-nav-next" aria-label="Next project">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script src="js/hero-ascii-bg.js?v=12"></script>
+  <script src="js/ascii-text-scramble.js?v=1"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/work-overlay.js"></script>
+  <script src="js/main.js?v=58"></script>
 </body>
 </html>

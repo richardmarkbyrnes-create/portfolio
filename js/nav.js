@@ -1,9 +1,4 @@
 (function () {
-  const NAV_PAGES = [
-    { id: 'home', href: 'index.html', label: 'Home' },
-    { id: 'about', href: 'about.html', label: 'About' },
-  ];
-
   const THEMES = [
     { id: 'normal', label: 'Normal' },
     { id: 'dark', label: 'Dark Mode' },
@@ -24,9 +19,15 @@
 
   const LINKEDIN_URL = 'https://www.linkedin.com/in/richard-byrnes-/';
 
+  const NAV_INTRO_KEY = 'portfolio-nav-intro-played';
+
   function getStoredTheme() {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     return THEMES.some((theme) => theme.id === stored) ? stored : 'normal';
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   function renderThemeSwitcherOptions() {
@@ -68,40 +69,22 @@
     `;
   }
 
-  const NAV_SLIDE_MS = 320;
-  const NAV_SLIDE_KEY = 'portfolio-nav-slide';
-  const NAV_INTRO_KEY = 'portfolio-nav-intro-played';
-
   function initNavIntro() {
     if (sessionStorage.getItem(NAV_INTRO_KEY) || prefersReducedMotion()) return;
 
     sessionStorage.setItem(NAV_INTRO_KEY, '1');
 
     const primary = document.querySelector('.nav-primary');
-    const utils = document.querySelector('.nav-utils');
     if (primary) primary.classList.add('nav-intro');
-    if (utils) utils.classList.add('nav-intro');
   }
 
   function renderNav() {
     const navRoot = document.getElementById('site-nav');
     if (!navRoot) return;
 
-    const currentPage = document.body.dataset.page || 'home';
-    const links = NAV_PAGES.map(({ id, href, label }) => {
-      const isActive = id === currentPage;
-      return `<a href="${href}" class="nav-link${isActive ? ' active' : ''}" data-page="${id}"${isActive ? ' aria-current="page"' : ''}>${label}</a>`;
-    }).join('');
-
     navRoot.innerHTML = `
       <div class="nav-primary">
         <div class="nav-inner">
-          <span class="nav-indicator" aria-hidden="true"></span>
-          ${links}
-        </div>
-      </div>
-      <div class="nav-utils">
-        <div class="nav-inner nav-utils-inner">
           ${renderNavActions()}
           ${renderThemeSwitcher()}
         </div>
@@ -110,82 +93,13 @@
     `;
   }
 
-  function prefersReducedMotion() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function moveNavIndicator(link, animate) {
-    const indicator = document.querySelector('.nav-primary .nav-indicator');
-    const inner = document.querySelector('.nav-primary .nav-inner');
-    if (!indicator || !inner || !link) return;
-
-    const innerRect = inner.getBoundingClientRect();
-    const linkRect = link.getBoundingClientRect();
-
-    if (!animate || prefersReducedMotion()) {
-      indicator.style.transition = 'none';
-    }
-
-    indicator.style.width = `${linkRect.width}px`;
-    indicator.style.transform = `translateX(${linkRect.left - innerRect.left}px)`;
-    indicator.classList.add('is-ready');
-
-    if (!animate || prefersReducedMotion()) {
-      indicator.getBoundingClientRect();
-      indicator.style.transition = '';
-    }
-  }
-
-  function navigateWithSlide(link) {
-    if (!link || link.classList.contains('active')) return;
-
-    if (prefersReducedMotion()) {
-      window.location.href = link.href;
-      return;
-    }
-
-    moveNavIndicator(link, true);
-    sessionStorage.setItem(NAV_SLIDE_KEY, link.dataset.page);
-    window.setTimeout(() => {
-      window.location.href = link.href;
-    }, NAV_SLIDE_MS);
-  }
-
-  function initNavIndicator() {
-    const activeLink = document.querySelector('.nav-link.active');
-    const pendingPage = sessionStorage.getItem(NAV_SLIDE_KEY);
-    const currentPage = document.body.dataset.page || 'home';
-
-    if (pendingPage === currentPage) {
-      sessionStorage.removeItem(NAV_SLIDE_KEY);
-    }
-
-    moveNavIndicator(activeLink, false);
-
-    document.querySelectorAll('.nav-link').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        if (link.classList.contains('active')) return;
-        event.preventDefault();
-        navigateWithSlide(link);
-      });
-    });
-
-    window.addEventListener('resize', () => {
-      const current = document.querySelector('.nav-link.active');
-      moveNavIndicator(current, false);
-    });
-  }
-
   window.SiteNav = {
     THEMES,
     THEME_STORAGE_KEY,
     getStoredTheme,
     renderNav,
-    navigateWithSlide,
-    NAV_PAGES,
   };
 
   renderNav();
   initNavIntro();
-  initNavIndicator();
 })();

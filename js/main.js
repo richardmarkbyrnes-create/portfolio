@@ -52,7 +52,7 @@ function initThemeSwitcher() {
   function positionThemePopover() {
     const rect = inner.getBoundingClientRect();
     options.style.left = `${rect.left + rect.width / 2}px`;
-    options.style.top = `${rect.bottom}px`;
+    options.style.top = `${rect.top}px`;
   }
 
   function setPopoverOpen(isOpen) {
@@ -162,15 +162,14 @@ function initExperienceHoverSound() {
   });
 }
 
-const NAV_SHORTCUTS = {
-  ArrowLeft: 'index.html',
-  ArrowRight: 'about.html',
-};
-
-const SMOOTH_SCROLL_MS = 1800;
+const SMOOTH_SCROLL_MS = 2800;
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function easeOutQuart(progress) {
+  return 1 - Math.pow(1 - progress, 4);
 }
 
 function smoothScrollToY(targetY, duration = SMOOTH_SCROLL_MS) {
@@ -187,7 +186,7 @@ function smoothScrollToY(targetY, duration = SMOOTH_SCROLL_MS) {
 
   function step(currentTime) {
     const progress = Math.min((currentTime - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
+    const eased = easeOutQuart(progress);
     window.scrollTo(0, startY + distance * eased);
     if (progress < 1) requestAnimationFrame(step);
   }
@@ -228,25 +227,7 @@ function initKeyboardNav() {
     if (event.key === 't' || event.key === 'T') {
       event.preventDefault();
       cycleTheme();
-      return;
     }
-
-    const page = NAV_SHORTCUTS[event.key];
-    if (!page) return;
-
-    event.preventDefault();
-
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    if (currentPage === page) return;
-
-    const pageId = page === 'index.html' ? 'home' : 'about';
-    const link = document.querySelector(`.nav-link[data-page="${pageId}"]`);
-    if (link && window.SiteNav && window.SiteNav.navigateWithSlide) {
-      window.SiteNav.navigateWithSlide(link);
-      return;
-    }
-
-    window.location.href = page;
   });
 }
 
@@ -261,7 +242,7 @@ function restartGif(img) {
 function initDogPhotoPopover(triggerSelector, popoverId, { restartGifOnShow = false } = {}) {
   const trigger = document.querySelector(triggerSelector);
   const popover = document.getElementById(popoverId);
-  if (!trigger || !popover || document.body.dataset.page !== 'about') return;
+  if (!trigger || !popover) return;
 
   const image = popover.querySelector('img');
 
@@ -292,6 +273,90 @@ function initDogPhotoPopovers() {
   initDogPhotoPopover('.about-line-art-dog--berner', 'berner-photo-popover');
 }
 
+function initScrollAnimations() {
+  const roots = document.querySelectorAll('.animate-on-scroll-root');
+  if (!roots.length) return;
+
+  if (prefersReducedMotion()) {
+    roots.forEach((root) => root.classList.add('is-in-view'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in-view');
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.18, rootMargin: '0px 0px -6% 0px' }
+  );
+
+  roots.forEach((root) => observer.observe(root));
+}
+
+function initBottomBlurVisibility() {
+  if (document.body.dataset.page !== 'home') return;
+
+  const closingTitle = document.querySelector('.home-closing-title');
+  if (!closingTitle) return;
+
+  let ticking = false;
+
+  function updateBottomBlur() {
+    const atPageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const pastTitle = closingTitle.getBoundingClientRect().bottom < window.innerHeight;
+    document.body.classList.toggle('bottom-blur-hidden', atPageBottom && pastTitle);
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateBottomBlur);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateBottomBlur);
+  updateBottomBlur();
+}
+
+function initClosingHeart() {
+  const heart = document.querySelector('.home-closing-heart');
+  if (!heart) return;
+
+  const path = heart.querySelector('.home-closing-heart-path');
+  if (!path) return;
+
+  const outlinePath = path.getAttribute('d');
+  const filledPath =
+    'M240,102a62.07,62.07,0,0,0-62-62c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40A62.07,62.07,0,0,0,16,102c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102Z';
+  const ANIM_MS = 550;
+  let animTimer = null;
+
+  function playHeartAnimation() {
+    if (prefersReducedMotion()) return;
+
+    heart.classList.remove('is-animating');
+    void heart.offsetWidth;
+    heart.classList.add('is-animating');
+
+    if (animTimer) window.clearTimeout(animTimer);
+    animTimer = window.setTimeout(() => {
+      heart.classList.remove('is-animating');
+      animTimer = null;
+    }, ANIM_MS);
+  }
+
+  heart.addEventListener('click', () => {
+    const liked = heart.classList.toggle('is-liked');
+    heart.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    path.setAttribute('d', liked ? filledPath : outlinePath);
+    playHeartAnimation();
+  });
+}
+
 function updateClock() {
   const clockEl = document.getElementById('utc-clock');
   if (!clockEl) return;
@@ -311,6 +376,9 @@ initVolumeToggle();
 initExperienceHoverSound();
 initSmoothScroll();
 initKeyboardNav();
+initScrollAnimations();
+initBottomBlurVisibility();
+initClosingHeart();
 initDogPhotoPopovers();
 updateClock();
 setInterval(updateClock, 1000);
